@@ -88,12 +88,23 @@ async function loadVegetables() {
     return;
   }
 
+  const { data: availabilityData, error: availabilityError } =
+  await supabaseClient.rpc("get_vegetable_availability");
+
+if (availabilityError) {
+  console.error("Could not load stock availability:", availabilityError);
+}
+
+const availabilityById = Object.fromEntries(
+  (availabilityData || []).map(row => [row.vegetable_id, row.is_available])
+);
   if (data && data.length > 0) {
     items = data.map(x => ({
       id: x.id,
       name: x.name,
       unit: x.unit,
       price: Number(x.price),
+      isAvailable: availabilityById[x.id] ?? false,
       emoji: "🥬"
     }));
     renderProducts();
@@ -106,7 +117,7 @@ const money=n=>"₹"+n.toFixed(2);
 function renderProducts(){
  const q=document.getElementById("search").value.toLowerCase();
  document.getElementById("products").innerHTML=items.filter(x=>x.name.toLowerCase().includes(q)).map(x=>
- `<article class="product"><div class="emoji">${x.emoji}</div><h3>${x.name}</h3><div class="muted">Per ${x.unit}</div><div class="price">${money(x.price)}</div><button class="add" onclick="add(${x.id})">Add to basket</button></article>`).join("");
+ `<article class="product"><div class="emoji">${x.emoji}</div><h3>${x.name}</h3><div class="muted">Per ${x.unit}</div><div class="price">${money(x.price)}</div><<button ${x.isAvailable ? "" : "disabled"} onclick="add('${x.id}')">${x.isAvailable ? "Add to basket" : "Out of stock"}</button>/article>`).join("");
 }
 function add(id){cart[id]=(cart[id]||0)+1;renderCart()}
 function change(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];renderCart()}

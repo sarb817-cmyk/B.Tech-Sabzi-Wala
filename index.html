@@ -281,7 +281,8 @@
     });
     if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(console.error)); }
     renderProducts(); renderCart();
-  document.getElementById("registerBtn").addEventListener("click", async () => {
+  document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("registerBtn").addEventListener("click", async () => {
   const fullName = document.getElementById("regName").value.trim();
   const phone = document.getElementById("regPhone").value.trim();
   const email = document.getElementById("regEmail").value.trim();
@@ -324,7 +325,9 @@ document.getElementById("logoutBtn").addEventListener("click", async () => {
   const { error } = await supabaseClient.auth.signOut();
   document.getElementById("authMessage").textContent =
     error ? error.message : "You have logged out.";
-});</script>
+});
+ });
+</script>
 <section id="account" style="padding:20px;max-width:500px;margin:auto;">
   <h2>Customer Account</h2>
 

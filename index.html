@@ -319,7 +319,20 @@ document.getElementById("loginBtn").addEventListener("click", async () => {
 
   document.getElementById("authMessage").textContent =
     error ? error.message : "Login successful!";
+document.getElementById("forgotPasswordBtn").addEventListener("click", async () => {
+  const email = document.getElementById("loginEmail").value.trim();
+
+  if (!email) {
+    alert("Please enter your registered email address first.");
+    return;
+  }
+
+  const { error } = await supabaseClient.auth.resetPasswordForEmail(email);
+
+  document.getElementById("authMessage").textContent =
+    error ? error.message : "Password reset email sent. Please check your inbox.";
 });
+  });
 
 document.getElementById("logoutBtn").addEventListener("click", async () => {
   const { error } = await supabaseClient.auth.signOut();
@@ -345,6 +358,7 @@ document.getElementById("logoutBtn").addEventListener("click", async () => {
     <input id="loginEmail" type="email" placeholder="Email address">
     <input id="loginPassword" type="password" placeholder="Password">
     <button id="loginBtn">Login</button>
+    <button id="forgotPasswordBtn">Forgot Password?</button>
   </div>
 
   <p id="authMessage"></p>

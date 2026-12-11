@@ -327,7 +327,9 @@ document.getElementById("forgotPasswordBtn").addEventListener("click", async () 
     return;
   }
 
-  const { error } = await supabaseClient.auth.resetPasswordForEmail(email);
+  const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+  redirectTo: "https://sarb817-cmyk.github.io/B.Tech-Sabzi-Wala/"
+});
 
   document.getElementById("authMessage").textContent =
     error ? error.message : "Password reset email sent. Please check your inbox.";

@@ -261,7 +261,7 @@
     function renderProducts() {
       const q = document.getElementById("search").value.toLowerCase();
       document.getElementById("products").innerHTML = items.filter(x => x.name.toLowerCase().includes(q)).map(x =>
-        `<article class="product"><div class="emoji">${x.emoji}</div><h3>${x.name}</h3><div class="muted">Per ${x.unit}</div><div class="price">${money(x.price)}</div><<button ${x.isAvailable ? "" : "disabled"} onclick="add('${x.id}')">${x.isAvailable ? "Add to basket" : "Out of stock"}</button>/article>`).join("");
+        `<article class="product"><div class="emoji">${x.emoji}</div><h3>${x.name}</h3><div class="muted">Per ${x.unit}</div><div class="price">${money(x.price)}</div><button ${x.isAvailable ? "" : "disabled"} onclick="add('${x.id}')">${x.isAvailable ? "Add to basket" : "Out of stock"}</button></article>`).join("");
     }
     function add(id) { cart[id] = (cart[id] || 0) + 1; renderCart() }
     function change(id, d) { cart[id] = (cart[id] || 0) + d; if (cart[id] <= 0) delete cart[id]; renderCart() }

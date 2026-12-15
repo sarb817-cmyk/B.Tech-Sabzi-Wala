@@ -281,33 +281,36 @@
     });
     if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(console.error)); }
     renderProducts(); renderCart();
-  document.addEventListener("DOMContentLoaded", () => {
-    document.getElementById("registerBtn").addEventListener("click", async () => {
-  const fullName = document.getElementById("regName").value.trim();
-  const phone = document.getElementById("regPhone").value.trim();
-  const email = document.getElementById("regEmail").value.trim();
-  const password = document.getElementById("regPassword").value;
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("registerBtn").addEventListener("click", async () => {
+        const fullName = document.getElementById("regName").value.trim();
+        const phone = document.getElementById("regPhone").value.trim();
+        const address = document.getElementById("regAddress").value.trim();
+        const email = document.getElementById("regEmail").value.trim();
+        const password = document.getElementById("regPassword").value;
 
-  if (!fullName || !phone || !email || !password) {
-    alert("Please fill in all registration fields.");
-    return;
-  }
+        if (!fullName || !phone || !email || !password) {
+          alert("Please fill in all registration fields.");
+          return;
+        }
 
-  const { data, error } = await supabaseClient.auth.signUp({
-    email,
-    password,
-    options: {
-      data: {
-        full_name: fullName,
-        phone: phone
-      }
-    }
-  });
+        const { data, error } = await supabaseClient.auth.signUp({
+          email,
+          password,
+          options: {
+            data: {
+              full_name: fullName,
+              phone: phone,
+              address: address
+            }
+          }
+        });
 
-  document.getElementById("authMessage").textContent =
-    error ? error.message : "Registration successful. Please check your email to confirm your account.";
-});
+        document.getElementById("authMessage").textContent =
+          error ? error.message : "Registration successful. Please check your email to confirm your account.";
+      });
 
+      
 document.getElementById("loginBtn").addEventListener("click", async () => {
   const email = document.getElementById("loginEmail").value.trim();
   const password = document.getElementById("loginPassword").value;
@@ -319,6 +322,8 @@ document.getElementById("loginBtn").addEventListener("click", async () => {
 
   document.getElementById("authMessage").textContent =
     error ? error.message : "Login successful!";
+});
+
 document.getElementById("forgotPasswordBtn").addEventListener("click", async () => {
   const email = document.getElementById("loginEmail").value.trim();
 
@@ -328,43 +333,46 @@ document.getElementById("forgotPasswordBtn").addEventListener("click", async () 
   }
 
   const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
-  redirectTo: "https://sarb817-cmyk.github.io/B.Tech-Sabzi-Wala/"
-});
+    redirectTo: "https://sarb817-cmyk.github.io/B.Tech-Sabzi-Wala/"
+  });
 
   document.getElementById("authMessage").textContent =
     error ? error.message : "Password reset email sent. Please check your inbox.";
 });
-  });
 
 document.getElementById("logoutBtn").addEventListener("click", async () => {
   const { error } = await supabaseClient.auth.signOut();
+
   document.getElementById("authMessage").textContent =
     error ? error.message : "You have logged out.";
 });
- });
-</script>
-<section id="account" style="padding:20px;max-width:500px;margin:auto;">
-  <h2>Customer Account</h2>
+});
 
-  <div id="registerBox">
-    <h3>Create Account</h3>
-    <input id="regName" type="text" placeholder="Full name">
-    <input id="regPhone" type="tel" placeholder="Phone number">
-    <input id="regEmail" type="email" placeholder="Email address">
-    <input id="regPassword" type="password" placeholder="Password">
-    <button id="registerBtn">Register</button>
-  </div>
+  </script>
+  <section id="account" style="padding:20px;max-width:500px;margin:auto;">
+    <h2>Customer Account</h2>
 
-  <div id="loginBox">
-    <h3>Login</h3>
-    <input id="loginEmail" type="email" placeholder="Email address">
-    <input id="loginPassword" type="password" placeholder="Password">
-    <button id="loginBtn">Login</button>
-    <button id="forgotPasswordBtn">Forgot Password?</button>
-  </div>
+    <div id="registerBox">
+      <h3>Create Account</h3>
+      <input id="regName" type="text" placeholder="Full name">
+      <input id="regPhone" type="tel" placeholder="Phone number">
+      <input id="regAddress" type="text" placeholder="Full delivery address">
+      <input id="regEmail" type="email" placeholder="Email address">
+      <input id="regPassword" type="password" placeholder="Password">
+      <button id="registerBtn">Register</button>
+    </div>
 
-  <p id="authMessage"></p>
-  <button id="logoutBtn" style="display:none;">Logout</button>
-</section></body>
+    <div id="loginBox">
+      <h3>Login</h3>
+      <input id="loginEmail" type="email" placeholder="Email address">
+      <input id="loginPassword" type="password" placeholder="Password">
+      <button id="loginBtn">Login</button>
+      <button id="forgotPasswordBtn">Forgot Password?</button>
+    </div>
+
+    <p id="authMessage"></p>
+    <button id="logoutBtn" style="display:none;">Logout</button>
+  </section>
+</body>
 
 </html>

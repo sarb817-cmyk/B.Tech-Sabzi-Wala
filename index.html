@@ -319,10 +319,29 @@ document.getElementById("loginBtn").addEventListener("click", async () => {
     email,
     password
   });
+if (error) {
+  document.getElementById("authMessage").textContent = error.message;
+  return;
+}
 
+document.getElementById("authMessage").textContent = "Login successful!";
+
+const { data: profile, error: profileError } = await supabaseClient
+  .from("customers")
+  .select("full_name, phone, default_address")
+  .eq("id", data.user.id)
+  .single();
+
+if (profileError) {
   document.getElementById("authMessage").textContent =
-    error ? error.message : "Login successful!";
+    "Login successful, but customer details could not be loaded: " + profileError.message;
+} else {
+  document.getElementById("regName").value = profile.full_name || "";
+  document.getElementById("regPhone").value = profile.phone || "";
+  document.getElementById("regAddress").value = profile.default_address || "";
+}
 });
+  
 
 document.getElementById("forgotPasswordBtn").addEventListener("click", async () => {
   const email = document.getElementById("loginEmail").value.trim();

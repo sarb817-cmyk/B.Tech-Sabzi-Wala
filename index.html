@@ -219,7 +219,12 @@
       "https://ozrggrqepnpwfvhcrouc.supabase.co",
       "sb_publishable_UxFUTIY3IbHtS84WRDUMPA_Z2ieX9P4"
     );
-
+supabaseClient.auth.onAuthStateChange((event, session) => {
+  if (event === "PASSWORD_RECOVERY") {
+    document.getElementById("resetPasswordBox").style.display = "block";
+    document.getElementById("loginBox").style.display = "none";
+  }
+});
     async function loadVegetables() {
       const { data, error } = await supabaseClient
         .from("vegetables")
@@ -358,7 +363,27 @@ document.getElementById("forgotPasswordBtn").addEventListener("click", async () 
   document.getElementById("authMessage").textContent =
     error ? error.message : "Password reset email sent. Please check your inbox.";
 });
+document.getElementById("saveNewPasswordBtn").addEventListener("click", async () => {
+  const newPassword = document.getElementById("newPassword").value;
 
+  if (newPassword.length < 6) {
+    alert("Password must be at least 6 characters long.");
+    return;
+  }
+
+  const { error } = await supabaseClient.auth.updateUser({
+    password: newPassword
+  });
+
+  if (error) {
+    document.getElementById("authMessage").textContent = error.message;
+  } else {
+    document.getElementById("authMessage").textContent =
+      "Password changed successfully! You can now log in with your new password.";
+    document.getElementById("resetPasswordBox").style.display = "none";
+    document.getElementById("loginBox").style.display = "block";
+  }
+});
 document.getElementById("logoutBtn").addEventListener("click", async () => {
   const { error } = await supabaseClient.auth.signOut();
 
@@ -380,11 +405,14 @@ document.getElementById("logoutBtn").addEventListener("click", async () => {
       <input id="regPassword" type="password" placeholder="Password">
       <button id="registerBtn">Register</button>
     </div>
-
+    <div id="resetPasswordBox" style="display:none;">
+      <h3>Set New Password</h3>
+      <input id="newPassword" type="password" placeholder="Enter new password">
+      <button id="saveNewPasswordBtn">Save New Password</button>
+    </div>
     <div id="loginBox">
       <h3>Login</h3>
       <input id="loginEmail" type="email" placeholder="Email address">
-      <input id="loginPassword" type="password" placeholder="Password">
       <button id="loginBtn">Login</button>
       <button id="forgotPasswordBtn">Forgot Password?</button>
     </div>
